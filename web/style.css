@@ -21992,3 +21992,6 @@ pre.gallery-code {
     color: var(--accent);
     font: 12px var(--mono);
 }
+
+/* Local patch: hide the app's session-working dot (see patches/hide-session-working.patch). */
+.session-working { display: none; }
