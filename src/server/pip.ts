@@ -72,6 +72,8 @@ export const PIP_EXTENSIONS = [
     "pocket-memory",
     // `board` holds the new board's 12 `board_*` tools: add, audit, card_page, check, delete, handoff, move, peek, restore, say, start, update.
     "board",
+    // `pip-restart` gives PiP the 1-call restart tool; its own caller check refuses every conversation but PiP.
+    "pip-restart",
 ];
 /**
  * The tools PiP goes without: Pi Durable's coding tools (it reads files, and changes nothing itself). Its `artifact`
