@@ -409,7 +409,7 @@ export class Commands {
     /** Start a session in a folder; with `worktree`, in a git worktree of its own made from that folder. */
     async createSession(
         user: User,
-        request: { cwd?: string; title?: string; worktree?: unknown },
+        request: { cwd?: string; title?: string; worktree?: unknown; cardId?: string },
         {
             projectDefaults = true,
             model,
@@ -482,6 +482,7 @@ export class Commands {
                                 createdBy: user.id,
                                 ...(title === undefined ? {} : { title }),
                                 ...(worktree === undefined ? {} : { worktree }),
+                                ...(request.cardId === undefined ? {} : { cardId: request.cardId }),
                             };
                             await init?.(tx, id);
                         },

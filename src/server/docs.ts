@@ -41,6 +41,8 @@ const rebasedOnDelete = {
 export type SessionMeta = {
     title?: string;
     cwd: string;
+    /** The card reference the start call gave, kept with the session so no first message is read. */
+    cardId?: string;
     createdAt: number;
     updatedAt: number;
     createdBy?: string;

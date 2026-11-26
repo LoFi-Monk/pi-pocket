@@ -12,6 +12,8 @@ export interface AppEvents {
     "session.created": {
         conversationId: number;
         cwd: string;
+        /** The card reference the start call gave, when the session was started for a card. */
+        cardId?: string;
         createdBy?: string;
         forkedFrom?: number;
         linkedFrom?: number;

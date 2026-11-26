@@ -52,6 +52,7 @@ export class ExtensionSessions implements SessionsApi {
             model?: string;
             thinking?: string;
             message?: string;
+            cardId?: string;
         },
         key: string,
     ): Promise<{ session: ConversationId }> {
@@ -156,7 +157,7 @@ export class ExtensionSessions implements SessionsApi {
     async #create(
         source: ConversationId,
         user: User,
-        request: { title?: string; cwd?: string; message?: string },
+        request: { title?: string; cwd?: string; message?: string; cardId?: string },
         chosen: { model?: ModelRef; thinking?: ModelThinkingLevel } | undefined,
         token: string,
     ): Promise<ConversationId> {
@@ -168,6 +169,7 @@ export class ExtensionSessions implements SessionsApi {
             {
                 ...(request.cwd === undefined ? {} : { cwd: request.cwd }),
                 ...(request.title === undefined ? {} : { title: request.title }),
+                ...(request.cardId === undefined ? {} : { cardId: request.cardId }),
             },
             {
                 ...(chosen?.model === undefined ? {} : { model: chosen.model }),

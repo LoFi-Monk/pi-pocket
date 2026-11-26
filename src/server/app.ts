@@ -1589,6 +1589,7 @@ export class PocketApp {
                 this.events.emit("session.created", {
                     conversationId,
                     cwd: meta.cwd,
+                    ...(meta.cardId === undefined ? {} : { cardId: meta.cardId }),
                     ...(meta.createdBy === undefined ? {} : { createdBy: meta.createdBy }),
                     ...(meta.forkedFrom === undefined ? {} : { forkedFrom: meta.forkedFrom.id }),
                     ...(meta.linkedFrom === undefined ? {} : { linkedFrom: meta.linkedFrom.id }),

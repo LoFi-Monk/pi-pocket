@@ -1045,6 +1045,7 @@ export class Pip {
             worktree?: boolean;
             model?: string;
             message?: string;
+            cardId?: string;
         },
     ): Promise<ConversationId> {
         const app = this.#app;
@@ -1074,6 +1075,7 @@ export class Pip {
                 ...(folder === undefined ? {} : { cwd: folder }),
                 ...(request.title === undefined ? {} : { title: request.title }),
                 worktree: request.worktree === true,
+                ...(request.cardId === undefined ? {} : { cardId: request.cardId }),
             },
             { projectDefaults: model === undefined },
         );
