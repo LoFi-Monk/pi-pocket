@@ -70,6 +70,8 @@ export const PIP_EXTENSIONS = [
     "pocket-guard",
     "pocket-codemode",
     "pocket-memory",
+    // `board` holds the new board's 12 `board_*` tools: add, audit, card_page, check, delete, handoff, move, peek, restore, say, start, update.
+    "board",
 ];
 /**
  * The tools PiP goes without: Pi Durable's coding tools (it reads files, and changes nothing itself). Its `artifact`
